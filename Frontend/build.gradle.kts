@@ -80,6 +80,7 @@ dependencies {
         bundledPlugin("com.intellij.modules.jcef")
         bundledPlugin("JavaScript")
         bundledPlugin("com.intellij.css")
+        bundledModule("intellij.xml.psi.impl")
         bundledPlugin("com.intellij.database")
         bundledModule("intellij.platform.langInjection")
         bundledModule("intellij.platform.debugger")
