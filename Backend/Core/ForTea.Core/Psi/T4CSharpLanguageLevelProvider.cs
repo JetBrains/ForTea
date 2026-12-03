@@ -11,7 +11,7 @@ using JetBrains.ReSharper.Psi.Modules;
 
 namespace GammaJul.ForTea.Core.Psi
 {
-  [SolutionFeaturePart(Instantiation.DemandAnyThreadUnsafe)]
+  [SolutionFeaturePart(Instantiation.DemandAnyThreadSafe)]
   public class T4CSharpLanguageLevelProvider : CSharpLanguageLevelProvider
   {
     [NotNull] private readonly IT4Environment _t4Environment;
