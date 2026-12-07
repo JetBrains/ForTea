@@ -1,5 +1,6 @@
 using JetBrains.Build;
 using JetBrains.ForTea.RiderPlugin.BuildScript;
+using JetBrains.Rider.Backend.BuildScript;
 using JetBrains.Rider.Backend.Install;
 
 namespace JetBrains.ForTea.RiderPlugin.Install
@@ -12,7 +13,7 @@ namespace JetBrains.ForTea.RiderPlugin.Install
       return new RiderBundledProductArtifact(
         ForTeaInRiderProduct.ProductTechnicalName,
         ForTeaInRiderProduct.ThisSubplatformName,
-        ForTeaInRiderProduct.DotFilesFolder,
+        RiderLocations.DotFilesFolder,
         allowCommonPluginFiles: false);
     }
   }
