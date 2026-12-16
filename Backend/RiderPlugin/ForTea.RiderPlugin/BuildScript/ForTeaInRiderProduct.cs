@@ -17,8 +17,12 @@ namespace JetBrains.ForTea.RiderPlugin.BuildScript
 
     public const string ProductTechnicalName = "ForTea";
 
+    public static readonly SubplatformName TextTemplatingSubplatformName = new((RelativePath)"Plugins" / "ForTea" / "Backend" / "RiderPlugin" / "JetBrains.TextTemplating");
+
+    public const string TextTemplatingTechnicalName = "ForTeaTextTemplating";
+
     [BuildStep]
     public static SubplatformComponentForPackagingFast[] ProductMetaDependency(AllAssembliesOnSources allassSrc) =>
-      RiderProductComponents.CreateIfOnSources(allassSrc, ThisSubplatformName);
+      RiderProductComponents.CreateIfOnSources(allassSrc, ThisSubplatformName, TextTemplatingSubplatformName);
   }
 }
