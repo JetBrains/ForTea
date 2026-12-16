@@ -13,8 +13,7 @@ namespace JetBrains.ForTea.RiderPlugin.Install
       return new RiderBundledProductArtifact(
         ForTeaInRiderProduct.ProductTechnicalName,
         ForTeaInRiderProduct.ThisSubplatformName,
-        RiderLocations.DotFilesFolder,
-        allowCommonPluginFiles: false);
+        RiderLocations.DotFilesFolder);
     }
   }
 }
