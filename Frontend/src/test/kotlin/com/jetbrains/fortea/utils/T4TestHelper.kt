@@ -1,9 +1,14 @@
 package com.jetbrains.fortea.utils
 
 import com.intellij.openapi.project.Project
+import com.intellij.platform.backend.workspace.WorkspaceModel
 import com.intellij.util.application
+import com.jetbrains.fortea.model.T4FileLocation
+import com.jetbrains.rdclient.util.idea.toVirtualFile
 import com.jetbrains.rider.ideaInterop.vfs.VfsWriteOperationsHost
 import com.jetbrains.rider.projectView.solutionDirectoryPath
+import com.jetbrains.rider.projectView.workspace.getId
+import com.jetbrains.rider.projectView.workspace.getProjectModelEntities
 import com.jetbrains.rider.test.asserts.shouldNotBeNull
 import com.jetbrains.rider.test.scriptingApi.combine
 import com.jetbrains.rider.test.framework.compareXml
@@ -17,16 +22,24 @@ import java.nio.file.Path
 import kotlin.io.path.listDirectoryEntries
 import kotlin.io.path.name
 import kotlin.io.path.nameWithoutExtension
+import kotlin.io.path.pathString
 import kotlin.io.path.readText
 
-open class T4TestHelper(val project: Project) {
-  open val t4File: Path
+class T4TestHelper(val project: Project, private val templateDirectory: String = "Project") {
+  private val t4File: Path
     get() = project
       .solutionDirectoryPath
-      .combine("Project")
+      .combine(templateDirectory)
       .listDirectoryEntries().filter { it.name.endsWith(".tt") or it.name.endsWith(".t4") }
       .shouldNotBeNull()
       .single()
+
+  val t4FileLocation: T4FileLocation
+    get() {
+      val virtualFile = t4File.pathString.toVirtualFile(true).shouldNotBeNull()
+      val projectModelEntity = WorkspaceModel.getInstance(project).getProjectModelEntities(virtualFile, project).single()
+      return T4FileLocation(projectModelEntity.getId(project)!!)
+    }
 
   private val csprojFile
     get() = t4File
